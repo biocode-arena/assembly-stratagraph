@@ -675,7 +675,7 @@
     {
       "id": "consensus",
       "title": "Reconstruct base consensus",
-      "detail": "Trim token junctions; use partial-order alignment of raw intervals with donor fallbacks; keep ≥500 bp.",
+      "detail": "Trim token junctions; use partial-order alignment of raw intervals with fallback read slices; keep ≥500 bp.",
       "methods": [
         "consensus_and_polishing/read_pileup_consensus/partial_order_alignment_consensus"
       ],

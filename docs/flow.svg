@@ -98,7 +98,7 @@
 <text x="28" y="1335.96" font-size="11" fill="#56657a" font-weight="600">Consensus and polishing · If long reads</text>
 <text x="28" y="1358.04" font-size="14" fill="#202c3a" font-weight="600">Reconstruct base consensus</text>
 <text x="28" y="1378.32" font-size="12" fill="#56657a">Trim token junctions; use partial-order alignment of raw intervals with</text>
-<text x="28" y="1393.32" font-size="12" fill="#56657a">donor fallbacks; keep ≥500 bp.</text>
+<text x="28" y="1393.32" font-size="12" fill="#56657a">fallback read slices; keep ≥500 bp.</text>
 <text x="28" y="1407.96" font-size="11" fill="#56657a">Drops: contigs &lt;500 bp</text>
 </g>
 <g data-stage="purge">
