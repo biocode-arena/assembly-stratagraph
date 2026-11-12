@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1642" viewBox="0 0 480 1642" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">How StrataGraph works</title>
+<desc id="figure-description">StrataGraph, assembly: 12 stages of the default run, with code evidence.</desc>
+<rect x="0.5" y="0.5" width="479" height="1641" fill="#ffffff" stroke="#d5dde1" rx="8"/>
+<text x="16" y="29.4" font-size="15" fill="#202c3a" font-weight="600">StrataGraph</text>
+<text x="16" y="49.32" font-size="12" fill="#56657a">assembly · default run as benchmarked</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#56657a"/></marker></defs>
+<rect x="8" y="489" width="464" height="690" fill="#edf2f3" rx="6" data-loop="0"/>
+<path d="M240,243 V267" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,356 V380" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,469 V493 H252.437 V517" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,606 V630" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,719 V743" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,832 V856" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,945 V969" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1058 V1082" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1171 V1203" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1292 V1316" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1423 V1447" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1554 V1578" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,112 V136" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="manifest"/>
+<rect x="34" y="495" width="212.437" height="16" fill="#edf2f3"/>
+<path d="M27,500 A6,6 0 1,0 28,505 M27,500 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
+<text x="36" y="506.96" font-size="11" fill="#56657a">Increase k; carry unitigs to next round</text>
+<g data-stage="prepare">
+<rect x="16" y="136" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="155.96" font-size="11" fill="#56657a" font-weight="600">Read error handling</text>
+<text x="28" y="178.04" font-size="14" fill="#202c3a" font-weight="600">Prepare the selected reads</text>
+<text x="28" y="198.32" font-size="12" fill="#56657a">Prefer short reads and trim mates; else compress homopolymers into</text>
+<text x="28" y="213.32" font-size="12" fill="#56657a">syncmers and thin chains above depth 95.</text>
+<text x="28" y="227.96" font-size="11" fill="#56657a">Drops: undersized read segments</text>
+</g>
+<g data-stage="split">
+<rect x="16" y="267" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="286.96" font-size="11" fill="#56657a" font-weight="600">Read error handling · If long reads</text>
+<text x="28" y="309.04" font-size="14" fill="#202c3a" font-weight="600">Split chimeric token chains</text>
+<text x="28" y="329.32" font-size="12" fill="#56657a">Split unspanned gaps with ≥2 peer spans on each flank or a raw gap</text>
+<text x="28" y="344.32" font-size="12" fill="#56657a">&gt;600 bp; keep segments of ≥6 tokens.</text>
+</g>
+<g data-stage="correct">
+<rect x="16" y="380" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="399.96" font-size="11" fill="#56657a" font-weight="600">Read error handling · If ONT reads</text>
+<text x="28" y="422.04" font-size="14" fill="#202c3a" font-weight="600">Fill missing tokens</text>
+<text x="28" y="442.32" font-size="12" fill="#56657a">Compatible peers propose 1–4 missing tokens; insert a sequence with</text>
+<text x="28" y="457.32" font-size="12" fill="#56657a">≥3 votes and ≥40 % of proposals.</text>
+</g>
+<g data-stage="filter">
+<rect x="16" y="517" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="536.96" font-size="11" fill="#56657a" font-weight="600">Read error handling</text>
+<text x="28" y="559.04" font-size="14" fill="#202c3a" font-weight="600">Filter and rescue graph words</text>
+<text x="28" y="579.32" font-size="12" fill="#56657a">Keep base k-mers or token tuples with count ≥2; rescue bounded</text>
+<text x="28" y="594.32" font-size="12" fill="#56657a">gaps between retained flanks in rounds 1–2.</text>
+</g>
+<g data-stage="graph">
+<rect x="16" y="630" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="649.96" font-size="11" fill="#56657a" font-weight="600">Graph model</text>
+<text x="28" y="672.04" font-size="14" fill="#202c3a" font-weight="600">Build de Bruijn graphs</text>
+<text x="28" y="692.32" font-size="12" fill="#56657a">Rebuild from reads and prior unitigs: base k=21–119 by read length;</text>
+<text x="28" y="707.32" font-size="12" fill="#56657a">token k=3,5,7 or HiFi 3,7,13.</text>
+</g>
+<g data-stage="unitigs">
+<rect x="16" y="743" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="762.96" font-size="11" fill="#56657a" font-weight="600">Repeat and path resolution</text>
+<text x="28" y="785.04" font-size="14" fill="#202c3a" font-weight="600">Extract unitigs and cycles</text>
+<text x="28" y="805.32" font-size="12" fill="#56657a">Compact maximal non-branching paths; mark closed paths as circular</text>
+<text x="28" y="820.32" font-size="12" fill="#56657a">and remove duplicated closing words.</text>
+</g>
+<g data-stage="tips">
+<rect x="16" y="856" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="875.96" font-size="11" fill="#56657a" font-weight="600">Graph simplification</text>
+<text x="28" y="898.04" font-size="14" fill="#202c3a" font-weight="600">Clip weak graph tips</text>
+<text x="28" y="918.32" font-size="12" fill="#56657a">Remove short dead ends using local depth; cleanup runs up to 3</text>
+<text x="28" y="933.32" font-size="12" fill="#56657a">passes for base graphs and 5 for token graphs.</text>
+</g>
+<g data-stage="bridges">
+<rect x="16" y="969" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="988.96" font-size="11" fill="#56657a" font-weight="600">Graph simplification</text>
+<text x="28" y="1011.04" font-size="14" fill="#202c3a" font-weight="600">Prune weak graph bridges</text>
+<text x="28" y="1031.32" font-size="12" fill="#56657a">Delete short internal paths with low depth relative to their neighbours;</text>
+<text x="28" y="1046.32" font-size="12" fill="#56657a">compact after removals.</text>
+</g>
+<g data-stage="bubbles">
+<rect x="16" y="1082" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1101.96" font-size="11" fill="#56657a" font-weight="600">Graph simplification</text>
+<text x="28" y="1124.04" font-size="14" fill="#202c3a" font-weight="600">Collapse short graph bubbles</text>
+<text x="28" y="1144.32" font-size="12" fill="#56657a">Remove compatible weaker arms; depth ratio ≤0.22 for bases, ≤0.28</text>
+<text x="28" y="1159.32" font-size="12" fill="#56657a">for tokens (≤0.24 in the final round).</text>
+</g>
+<g data-stage="repeats">
+<rect x="16" y="1203" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1222.96" font-size="11" fill="#56657a" font-weight="600">Repeat and path resolution · If PE or LR</text>
+<text x="28" y="1245.04" font-size="14" fill="#202c3a" font-weight="600">Resolve supported repeats</text>
+<text x="28" y="1265.32" font-size="12" fill="#56657a">Paired ends (PE) or long reads (LR) select one-to-one repeat routes;</text>
+<text x="28" y="1280.32" font-size="12" fill="#56657a">copy each route and compact.</text>
+</g>
+<g data-stage="consensus">
+<rect x="16" y="1316" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1335.96" font-size="11" fill="#56657a" font-weight="600">Consensus and polishing · If long reads</text>
+<text x="28" y="1358.04" font-size="14" fill="#202c3a" font-weight="600">Reconstruct base consensus</text>
+<text x="28" y="1378.32" font-size="12" fill="#56657a">Trim token junctions; use partial-order alignment of raw intervals with</text>
+<text x="28" y="1393.32" font-size="12" fill="#56657a">donor fallbacks; keep ≥500 bp.</text>
+<text x="28" y="1407.96" font-size="11" fill="#56657a">Drops: contigs &lt;500 bp</text>
+</g>
+<g data-stage="purge">
+<rect x="16" y="1447" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1466.96" font-size="11" fill="#56657a" font-weight="600">Strain and variant handling</text>
+<text x="28" y="1489.04" font-size="14" fill="#202c3a" font-weight="600">Purge redundancy and write</text>
+<text x="28" y="1509.32" font-size="12" fill="#56657a">Long-read minimizer hits and depth select redundant contigs; trim</text>
+<text x="28" y="1524.32" font-size="12" fill="#56657a">shared ends; write FASTA ≥500 bp.</text>
+<text x="28" y="1538.96" font-size="11" fill="#56657a">Drops: redundancy; contigs &lt;500 bp</text>
+</g>
+<g data-input="manifest">
+<rect x="16" y="64" width="448" height="48" fill="#edf2f3" rx="6"/>
+<text x="240" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Read manifest</text>
+<text x="240" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">TSV: technology, read paths</text>
+</g>
+<g>
+<rect x="16" y="1578" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
+<text x="240" y="1598.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Contigs</text>
+<text x="240" y="1615.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA: length, coverage, circles</text>
+</g>
+</svg>
